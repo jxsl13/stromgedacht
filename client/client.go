@@ -58,6 +58,7 @@ func New(opts ...Option) (*Client, error) {
 		client: resty.NewWithClient(options.httpClient).
 			SetBaseURL(options.apiUrl).
 			SetHeader("User-Agent", options.userAgent),
+		ctx:          options.clientContext,
 		timeFormat:   options.timeFormat,
 		dateFormat:   options.dateFormat,
 		zipCodeRegex: options.zipCodeRegex,
